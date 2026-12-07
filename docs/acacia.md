@@ -254,5 +254,19 @@ next release.
 
 **Rollback:** the archive still holds the old site. Delete or rename the new repository, rename
 the archive back to `PHROG_structures`, unarchive it and redeploy. Once the archive is deleted,
-the only copies of the data are the current versions in `phrogstructures-public` (see above);
-earlier versions of files are gone.
+earlier versions of files are gone; the current data are in `phrogstructures-public`, the
+private `phrogstructures` bucket and the Zenodo dataset below.
+
+### Zenodo dataset (2026-12-07)
+
+Before the archive is deleted, the whole public bucket was deposited on Zenodo as a dataset,
+CC-BY-4.0: [doi:10.5281/zenodo.24912351](https://doi.org/10.5281/zenodo.24912351) (concept DOI
+for all versions [10.5281/zenodo.24912350](https://doi.org/10.5281/zenodo.24912350)). It holds
+one tarball per top-level directory (`pdb.tar`, `png.tar`, ..., `metrics.tar.gz`), the bucket's
+`SHA256SUMS`, checksums of the tarballs and a README; 13 files, 5.29 GB. The tarballs were
+built from a full copy of the bucket that was checked against `SHA256SUMS` (160,597 objects), and
+each upload was checked against Zenodo's MD5. Zenodo accepted uploads at only about 200 KB/s per
+connection, so the 5.3 GB took about 12 hours; upload several files in parallel next time. The
+software record (this repository's releases) is
+[10.5281/zenodo.24911906](https://doi.org/10.5281/zenodo.24911906). To add a new data version,
+use "New version" on the dataset record, so it keeps the same concept DOI.

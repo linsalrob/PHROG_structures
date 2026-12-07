@@ -2,7 +2,9 @@
 
 Structures for representatives of all the PHROG protein clusters.
 
-These structures were created by Susie Grigson at Flinders University using resources from Flinders University, Pawsey Supercomputer Centre, and NCI Supercomputer Centre. Please contact Susie for appropriate attribution, and cite the dataset using [`CITATION.cff`](CITATION.cff) (v0.1: [doi:10.5281/zenodo.15825637](https://doi.org/10.5281/zenodo.15825637)).
+These structures were created by Susie Grigson at Flinders University using resources from Flinders University, Pawsey Supercomputer Centre, and NCI Supercomputer Centre. Please contact Susie for appropriate attribution, and cite the dataset using [`CITATION.cff`](CITATION.cff) ([doi:10.5281/zenodo.24911906](https://doi.org/10.5281/zenodo.24911906), all versions from v0.2; v0.1 is [doi:10.5281/zenodo.15825637](https://doi.org/10.5281/zenodo.15825637)).
+
+The structures, images and metrics themselves are archived on Zenodo as a dataset: [doi:10.5281/zenodo.24912350](https://doi.org/10.5281/zenodo.24912350) (all versions; the 2026-12-07 snapshot is [doi:10.5281/zenodo.24912351](https://doi.org/10.5281/zenodo.24912351)). The oligomeric states were assigned with the [Phage Homomer Level Estimate and Generation Method](https://github.com/susiegriggo/phlegm) (phlegm).
 
 Please [see the website](https://linsalrob.github.io/PHROG_structures/) for the interactive version.
 
@@ -42,6 +44,8 @@ curl -O $B/SHA256SUMS
 awk -v b=$B '{print b "/" $2}' SHA256SUMS | wget -x -nH --cut-dirs=1 -i -
 sha256sum -c SHA256SUMS
 ```
+
+Alternatively, download the tarballs from the [Zenodo dataset](https://doi.org/10.5281/zenodo.24912350) (a snapshot, so it may lag the bucket).
 
 Use `grep` on `SHA256SUMS` first to download a subset, e.g. `grep ' oligomer_pdb/' SHA256SUMS`.
 

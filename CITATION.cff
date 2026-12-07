@@ -18,12 +18,18 @@ repository-code: "https://github.com/linsalrob/PHROG_structures"
 url: "https://linsalrob.github.io/PHROG_structures/"
 version: "v0.2"
 date-released: "2026-12-07"
+doi: 10.5281/zenodo.24911906
 identifiers:
   - type: doi
     value: 10.5281/zenodo.15825636
     description: >-
       Zenodo record of v0.1, released from the previous repository
       (now linsalrob/PHROG_structures_archive).
+  - type: doi
+    value: 10.5281/zenodo.24912350
+    description: >-
+      Zenodo dataset of the structures, images and metrics shown on the
+      site (all versions; the 2026-12-07 snapshot is 10.5281/zenodo.24912351).
 abstract: >-
  PHROG_structures is a web gallery of predicted structures for the
  proteins in the PHROG database. For each PHROG it shows the
