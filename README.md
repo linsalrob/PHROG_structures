@@ -2,7 +2,7 @@
 
 Structures for representatives of all the PHROG protein clusters.
 
-These structures were created by Susie Grigson at Flinders University using resources from Flinders University, Pawsey Supercomputer Centre, and NCI Supercomputer Centre. Please contact Susie for appropriate attribution, and cite the dataset using [`citation.cff`](citation.cff) ([doi:10.5281/zenodo.15825637](https://doi.org/10.5281/zenodo.15825637)).
+These structures were created by Susie Grigson at Flinders University using resources from Flinders University, Pawsey Supercomputer Centre, and NCI Supercomputer Centre. Please contact Susie for appropriate attribution, and cite the dataset using [`CITATION.cff`](CITATION.cff) (v0.1: [doi:10.5281/zenodo.15825637](https://doi.org/10.5281/zenodo.15825637)).
 
 Please [see the website](https://linsalrob.github.io/PHROG_structures/) for the interactive version.
 

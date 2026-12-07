@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+title: "PHROG_structures"
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - family-names: "Grigson"
+    given-names: "Susie"
+    orcid: "https://orcid.org/0000-0003-4738-3451"
+  - family-names: "Bouras"
+    given-names: "George"
+    orcid: "https://orcid.org/0000-0002-5885-4186"
+  - family-names: "Edwards"
+    given-names: "Robert"
+    orcid: "https://orcid.org/0000-0001-8383-8949"
+repository-code: "https://github.com/linsalrob/PHROG_structures"
+url: "https://linsalrob.github.io/PHROG_structures/"
+version: "v0.2"
+date-released: "2026-12-07"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.15825636
+    description: >-
+      Zenodo record of v0.1, released from the previous repository
+      (now linsalrob/PHROG_structures_archive).
+abstract: >-
+ PHROG_structures is a web gallery of predicted structures for the
+ proteins in the PHROG database. For each PHROG it shows the
+ ColabFold-predicted monomer and, where one was assigned, oligomer
+ structure, with images, downloadable PDB files and the oligomer
+ prediction metrics (ipTM, pTM, pDockQ2 and pLDDT for each
+ stoichiometry). This repository holds the site; the structures and
+ images are served from Pawsey's Acacia object store at
+ https://projects.pawsey.org.au/phrogstructures-public/.
+keywords:
+  - phage
+  - virus
+  - structure
+  - pdb
+  - alphafold
+  - colabfold
+  - phrog
+license: MIT

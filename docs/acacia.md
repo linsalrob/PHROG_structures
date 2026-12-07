@@ -176,13 +176,37 @@ the bucket and added to `SHA256SUMS` (now 138,297 lines). Production needs a bui
 group (about 6 MB of rank 1 and 24 MB of ranks 2–5 for Pages, and about 800 MB of full files for
 the bucket) before its `metrics/` is pushed.
 
+### Rerun of 7 PHROGs (2026-12-07)
+
+Susie reran 7 PHROGs with ColabFold 1.6.1 (alphafold2_multimer_v3, 5 models, 3 recycles, seed
+0) and shared the outputs as `colabfold_clean.zip`. Their rank 1 models replaced the earlier
+ones: 1116 (now a 5-mer, was 4), 1194, 10081, 11184, 11343, 11379 (now a 6-mer, was 7) and
+33291. The original runs of the 10081 7-mer and 11343 6-mer gave degenerate models (ipTM ≈ 1.0
+with pDockQ2 ≈ 0.01) because of a bfloat16 numerical failure; they were rerun with bf16 off.
+
+- **Images:** the new structures were rendered on Gadi with ChimeraX 1.7.1 using the recipe in
+  `DEVELOPER.md`. A render of an unchanged oligomer (`phrog_01103`) matched the live image pixel
+  for pixel.
+- **Thumbnails:** made with ImageMagick as in `DEVELOPER.md`.
+- **Montages:** the live montages' label font is not installed anywhere we have, so the 5
+  affected group montages were rebuilt with `montage.slurm`'s command and the label rows copied
+  from the old montage. Rebuilt from the old images, this reproduces all 5 live montages exactly.
+- **Metrics:** the pickles were regenerated with phlegm's `extract_metrics.py` and
+  `src/metrics.py` (commit `49e438d`, unmodified). Every value outside the two reruns matched
+  Susie's pickles exactly.
+
+The 33 changed objects were replaced in `phrogstructures-public` and `SHA256SUMS` updated. In
+`phrogstructures`, only the public-layout copies (`oligomer_thumbnails/`, `oligomer_montage/`,
+`metrics/`) were replaced. The source-layout `oligomer_pdb/` and `oligomer_png/` there were left
+as they were. The new and replaced files, the clean zip and the regenerated pickles are kept
+under `rerun_swap_2026-12-05/` and `metrics_pkl_clean_2026-12-05/`.
+
 ## GitHub Pages deployment
 
 `.github/workflows/pages.yml` runs `npm test` and then `scripts/stage_site.sh`. The script
 copies an allowlist of files into `_site/`. It fails if the result is larger than 40 MB, or
 contains PNG, PDB or `.gz` files outside `images/`, or contains git-lfs pointers. On a push to
-the site branch (`main` in PHROG_structures_dev, `oligomers` in PHROG_structures), `_site/` is
-deployed with `actions/deploy-pages`. Pull requests run only the build and checks.
+`main` (in both repositories), `_site/` is deployed with `actions/deploy-pages`. Pull requests run only the build and checks.
 
 The checkout is sparse and blobless, so CI fetches only the front end even if a branch holds
 data directories.
@@ -219,6 +243,10 @@ Production was moved over in two stages.
    - `main`, `oligomers` and `v0.1` were pushed to a new `linsalrob/PHROG_structures`. The
      `v0.1` release was recreated, and Pages deploys from `oligomers` through the workflow
      (the `github-pages` environment allows `oligomers`).
+
+On 2026-12-07 production `main` was fast-forwarded to `oligomers` (`c73f952`), the workflow
+was switched to deploy from `main` (`9644e24`), and `oligomers` was deleted. Production's
+`pages.yml` is now identical to this repository's.
 
 LFS storage is charged until the archive is deleted, and the monthly figure resets on the first
 of the following month. Re-enable the Zenodo GitHub integration on the new repository before the
