@@ -24,7 +24,8 @@ identifiers:
     value: 10.5281/zenodo.15825636
     description: >-
       Zenodo record of v0.1, released from the previous repository
-      (now linsalrob/PHROG_structures_archive).
+      (later renamed linsalrob/PHROG_structures_archive and deleted
+      on 2026-12-08).
   - type: doi
     value: 10.5281/zenodo.24912350
     description: >-

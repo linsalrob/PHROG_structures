@@ -220,6 +220,8 @@ PHROG_structures_dev no longer uses git-lfs. After the Acacia-backed site was ch
 browser (2026-11-10: images load from `projects.pawsey.org.au`), its sample data directories
 and `.gitattributes` rules were removed. Earlier commits still point at their LFS objects, so
 this does not by itself reduce GitHub LFS storage; that needs the objects deleted on GitHub.
+Two objects (73 KB, the `phrog_00101.pdb.gz` samples under `pdb/` and `oligomer_pdb/`) are
+still stored. Only GitHub Support can delete them, short of deleting the repository.
 
 ## Production cutover (2026-11-10)
 
@@ -230,9 +232,8 @@ Production was moved over in two stages.
    `oligomers` with `scripts/push_to_branch.sh`, and Settings → Pages → Source was set to GitHub
    Actions. The first deploy published 349,782 bytes.
 2. **Data and git-lfs removed.** GitHub frees LFS storage only when a repository is deleted, so:
-   - the old repository was renamed to
-     [`linsalrob/PHROG_structures_archive`](https://github.com/linsalrob/PHROG_structures_archive)
-     and archived. It keeps the full history, the data directories, every LFS object, the
+   - the old repository was renamed to `linsalrob/PHROG_structures_archive` and archived
+     (deleted on 2026-12-08, see below). It kept the full history, the data directories, every LFS object, the
      stars, the `Vini2` fork and the Zenodo webhook;
    - its history was rewritten with `git filter-repo --refs main..oligomers --invert-paths
      --prune-empty never` (paths `png/`, `thumbnails/`, `pdb/`, `montage/`, the four
@@ -248,18 +249,18 @@ On 2026-12-07 production `main` was fast-forwarded to `oligomers` (`c73f952`), t
 was switched to deploy from `main` (`9644e24`), and `oligomers` was deleted. Production's
 `pages.yml` is now identical to this repository's.
 
-LFS storage is charged until the archive is deleted, and the monthly figure resets on the first
-of the following month. Re-enable the Zenodo GitHub integration on the new repository before the
-next release.
+The archive was deleted on 2026-12-08, after the Zenodo dataset below was published. That
+removed its LFS objects; the monthly LFS figure resets on the first of the following month. The
+Zenodo GitHub integration was enabled on the new repository for v0.2, which got a new concept DOI
+(see `CITATION.cff`).
 
-**Rollback:** the archive still holds the old site. Delete or rename the new repository, rename
-the archive back to `PHROG_structures`, unarchive it and redeploy. Once the archive is deleted,
-earlier versions of files are gone; the current data are in `phrogstructures-public`, the
-private `phrogstructures` bucket and the Zenodo dataset below.
+**No rollback.** With the archive deleted, the old site and earlier versions of files are gone.
+The current data are in `phrogstructures-public`, the private `phrogstructures` bucket and the
+Zenodo dataset below.
 
 ### Zenodo dataset (2026-12-07)
 
-Before the archive is deleted, the whole public bucket was deposited on Zenodo as a dataset,
+Before the archive was deleted, the whole public bucket was deposited on Zenodo as a dataset,
 CC-BY-4.0: [doi:10.5281/zenodo.24912351](https://doi.org/10.5281/zenodo.24912351) (concept DOI
 for all versions [10.5281/zenodo.24912350](https://doi.org/10.5281/zenodo.24912350)). It holds
 one tarball per top-level directory (`pdb.tar`, `png.tar`, ..., `metrics.tar.gz`), the bucket's
